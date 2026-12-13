@@ -10,7 +10,7 @@ on:
       engine_ref:
         description: Engine branch, tag or commit to build against
         type: string
-        default: main
+        default: feature-one-finger-pan
   pull_request:
     paths:
       - 'android/**'
@@ -44,7 +44,7 @@ permissions:
 
 concurrency:
   # Test builds and releases can run from main at the same time.
-  group: android-apk-${{ inputs.release && github.run_id || format('{0}-{1}', github.ref, inputs.engine_ref || 'main') }}
+  group: android-apk-${{ inputs.release && github.run_id || format('{0}-{1}', github.ref, inputs.engine_ref || 'feature-one-finger-pan') }}
   cancel-in-progress: ${{ !inputs.release }}
 
 jobs:
@@ -69,8 +69,8 @@ jobs:
       - name: Checkout engine
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: YuriPlanet/vera20k
-          ref: ${{ inputs.engine_ref || 'main' }}
+          repository: mmtrt/vera20k
+          ref: ${{ inputs.engine_ref || 'feature-one-finger-pan' }}
           path: engine
           persist-credentials: false
 
